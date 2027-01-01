@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="臻達系統科技 業務總監 Robin Lo 專呈：宮黛科技（GUNGDAI）官網體驗、SEO、PHP 資安診斷與台灣淨水市場成長策略互動簡報。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="宮黛科技（GUNGDAI）官網數位體檢與台灣市場策略建議｜臻達系統科技" />
+  <meta property="og:description" content="12 頁高清互動報告：含品牌體驗診斷、PHP 資安紅燈分析、濾芯訂閱 LTV 試算器與 30 秒宮黛智慧選機精靈示範（支援手機直向好讀模式）。" />
+  <title>宮黛科技（GUNGDAI）官網數位體檢與台灣市場成長策略簡報｜臻達系統科技</title>
+  <style>
+    :root {
+      --zst-blue: #234594;
+      --zst-blue-mid: #2B4D9B;
+      --zst-blue-light: #EEF3FC;
+      --navy-dark: #0D1B36;
+      --navy-mid: #162A52;
+      --aqua: #0EA5E9;
+      --aqua-dark: #0284C7;
+      --aqua-bg: #E0F2FE;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --ok: #059669;
+      --ok-bg: #ECFDF5;
+      --ok-border: #A7F3D0;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-canvas: #F8FAFC;
+      --white: #FFFFFF;
+      --font-main: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-main);
+      background: #0B1221;
+      color: var(--slate-800);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive Viewer Chrome */
+    .viewer-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at 20% 20%, #162647 0%, #09101E 75%);
+    }
+
+    .stage-wrapper {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+
+    /* Slide Base (Strict 1280x720 HD 16:9) */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 0.28s ease-out;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0.45; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Bottom Control Bar */
+    .control-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(13, 27, 54, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      color: #fff;
+      font-size: 13px;
+      transition: opacity 0.2s;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-family: var(--font-main);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--zst-blue-mid);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #2563EB, #0EA5E9);
+      border-color: transparent;
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .slide-counter {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+      color: #E2E8F0;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .p-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      padding: 0;
+    }
+
+    .p-dot.active {
+      width: 22px;
+      background: #38BDF8;
+    }
+
+    /* Overview Grid Drawer */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 16, 30, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      padding: 28px 40px;
+      overflow-y: auto;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .ov-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+      color: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ov-card:hover, .ov-card.current {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: #38BDF8;
+      transform: translateY(-2px);
+    }
+
+    .ov-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38BDF8;
+      letter-spacing: 0.06em;
+    }
+
+    .ov-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .ov-desc {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       SLIDE COMMON CHROME (Header & Footer)
+       ============================================================ */
+    .slide-header {
+      height: 76px;
+      padding: 16px 46px 12px 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .sh-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sh-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--zst-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sh-kicker::before {
+      content: "";
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--aqua);
+      display: inline-block;
+    }
+
+    .sh-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .sh-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--zst-blue-light);
+      border: 1px solid #D5E1FA;
+    }
+
+    .brand-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-chip span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--zst-blue);
+    }
+
+    .page-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 20px 46px 14px 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      height: 36px;
+      padding: 0 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate-500);
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .slide-footer strong {
+      color: var(--zst-blue);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       REUSABLE CARDS, BADGES, GRIDS & TYPOGRAPHY
+       ============================================================ */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.compact { padding: 14px 16px; gap: 6px; }
+    .card.navy {
+      background: linear-gradient(145deg, var(--navy-dark), var(--navy-mid));
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .card.blue-tint {
+      background: linear-gradient(180deg, #F0F6FF 0%, #FFFFFF 100%);
+      border-color: #C7D9FA;
+    }
+    .card.danger-tint {
+      background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%);
+      border-color: var(--danger-border);
+    }
+    .card.ok-tint {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      border-color: var(--ok-border);
+    }
+    .card.warn-tint {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: var(--warn-border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .badge.red { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge.amber { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge.green { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge.blue { background: var(--zst-blue-light); color: var(--zst-blue); border: 1px solid #C7D9FA; }
+    .badge.aqua { background: var(--aqua-bg); color: var(--aqua-dark); border: 1px solid #BAE6FD; }
+    .badge.dark { background: rgba(255, 255, 255, 0.14); color: #E0F2FE; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.3;
+    }
+
+    .card.navy .card-title { color: #FFFFFF; }
+
+    .card-text {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .card.navy .card-text { color: #CBD5E1; }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bullet-list li {
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--slate-700);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--zst-blue);
+      position: absolute;
+      left: 3px;
+      top: 7px;
+    }
+
+    .bullet-list.red li::before { background: var(--danger); }
+    .bullet-list.green li::before { background: var(--ok); }
+    .bullet-list.aqua li::before { background: var(--aqua); }
+    .bullet-list.light li { color: #E2E8F0; }
+    .bullet-list.light li::before { background: #38BDF8; }
+
+    .callout-bar {
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+    .callout-bar.navy {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--zst-blue) 100%);
+      color: #F8FAFC;
+    }
+    .callout-bar.blue {
+      background: var(--zst-blue-light);
+      border: 1px solid #C7D9FA;
+      color: var(--slate-800);
+    }
+    .callout-bar.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #7F1D1D;
+    }
+    .callout-bar.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #064E3B;
+    }
+
+    .callout-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.9em;
+      background: #F1F5F9;
+      color: #1E3A8A;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #E2E8F0;
+    }
+    .card.navy code, .wiz-output code {
+      background: rgba(255,255,255,0.14);
+      color: #BAE6FD;
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* Tables */
+    table.clean-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12.8px;
+    }
+
+    table.clean-table th {
+      background: var(--navy-dark);
+      color: #fff;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+
+    table.clean-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    table.clean-table tr:last-child td { border-bottom: none; }
+    table.clean-table tr:nth-child(even) td { background: #FAFCFF; }
+
+    /* ============================================================
+       SLIDE 1: COVER
+       ============================================================ */
+    .slide-cover {
+      background: linear-gradient(135deg, #0A162E 0%, #142B5A 52%, #1D3E84 100%);
+      color: #fff;
+      position: relative;
+    }
+
+    .cover-bg-svg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 46px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cover-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cover-logo-ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .cover-company-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-company-en {
+      font-size: 12.5px;
+      color: #93C5FD;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .cover-tag {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #E0F2FE;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-hero {
+      max-width: 960px;
+      margin: 16px 0;
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #38BDF8;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: #38BDF8;
+      border-radius: 2px;
+    }
+
+    .cover-title {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .cover-title span {
+      color: #38BDF8;
+    }
+
+    .cover-subtitle {
+      font-size: 19px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      max-width: 820px;
+      font-weight: 400;
+    }
+
+    .cover-pills {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .cover-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      color: #F1F5F9;
+      font-weight: 600;
+    }
+
+    .cover-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cover-meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cover-meta-label {
+      font-size: 11.5px;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .cover-meta-val {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cover-meta-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    /* ============================================================
+       SLIDE 2: SCORE GAUGES
+       ============================================================ */
+    .gauge-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gauge-ring {
+      width: 68px;
+      height: 68px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .gauge-ring svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    /* ============================================================
+       SLIDE 3: MOCKUP BUG CARDS
+       ============================================================ */
+    .bug-visual {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      border: 1px dashed var(--danger-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bug-preview-dark {
+      background: #1C2026;
+      color: #373D47;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid #334155;
+    }
+
+    .bug-preview-white {
+      background: #FFFFFF;
+      color: #E2E8F0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* ============================================================
+       SLIDE 8: INTERACTIVE LTV CALCULATOR
+       ============================================================ */
+    .calc-box {
+      background: linear-gradient(145deg, #0D1B36 0%, #19356B 100%);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .slider-row:last-child { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .slider-head strong {
+      color: #38BDF8;
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #38BDF8;
+      cursor: pointer;
+    }
+
+    .ltv-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ltv-metric {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .ltv-metric.highlight {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38BDF8;
+      grid-column: span 2;
+    }
+
+    .ltv-label { font-size: 11.5px; color: #BAE6FD; font-weight: 600; }
+    .ltv-val { font-size: 23px; font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .ltv-metric.highlight .ltv-val { font-size: 28px; color: #38BDF8; }
+
+    /* ============================================================
+       SLIDE 10: INTERACTIVE WIZARD DEMO
+       ============================================================ */
+    .wizard-pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wiz-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-family: var(--font-main);
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .wiz-btn:hover {
+      border-color: var(--zst-blue);
+      color: var(--zst-blue);
+    }
+
+    .wiz-btn.selected {
+      background: var(--zst-blue);
+      border-color: var(--zst-blue);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(35, 69, 148, 0.25);
+    }
+
+    .wiz-output {
+      background: linear-gradient(155deg, #0D1B36 0%, #1B3B7A 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      height: 100%;
+    }
+
+    /* ============================================================
+       SLIDE 11: TIMELINE & FLOW
+       ============================================================ */
+    .flow-step {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .step-num-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--zst-blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       SLIDE 12: CLOSING
+       ============================================================ */
+    .slide-closing {
+      background: linear-gradient(135deg, #0A162E 0%, #132854 55%, #1E4087 100%);
+      color: #fff;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 26px 30px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .slide3-bugs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .slide10-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .slide10-cta-box {
+      background: rgba(14,165,233,0.16);
+      border: 1px solid rgba(56,189,248,0.4);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .slide12-main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .quick-action-pill {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .mobile-topbar { display: none; }
+
+    /* ============================================================
+       MOBILE RESPONSIVE VERTICAL READING MODE (<= 900px)
+       ============================================================ */
+    @media screen and (max-width: 900px) {
+      html, body {
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        background: #E2E8F0 !important;
+        scroll-behavior: smooth;
+      }
+
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 58px;
+        padding: 0 14px;
+        background: rgba(13, 27, 54, 0.96);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        z-index: 150;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      }
+
+      .mt-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .mt-brand img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #fff;
+        padding: 1px;
+        flex-shrink: 0;
+      }
+
+      .mt-title {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mt-sub {
+        font-size: 10.5px;
+        color: #93C5FD;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mt-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .mt-btn {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: var(--font-main);
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .mt-btn.primary {
+        background: #0EA5E9;
+        border-color: transparent;
+      }
+
+      .control-bar { display: none !important; }
+
+      .viewer-shell {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100vh;
+        background: #E2E8F0 !important;
+        padding: 68px 10px 28px 10px;
+      }
+
+      .stage-wrapper {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+        animation: none !important;
+        scroll-margin-top: 68px;
+      }
+
+      .slide-cover, .slide-closing {
+        overflow: hidden !important;
+      }
+
+      .slide-header {
+        height: auto;
+        padding: 16px 18px 13px 18px;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .sh-title { font-size: 19px; line-height: 1.35; }
+      .sh-right .brand-chip { display: none; }
+      .page-pill { font-size: 11.5px; padding: 4px 9px; white-space: nowrap; }
+
+      .slide-body {
+        padding: 14px 16px 16px 16px;
+        gap: 12px;
+        overflow: visible;
+      }
+
+      .slide-footer {
+        height: auto;
+        padding: 10px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        font-size: 11px;
+        border-radius: 0 0 16px 16px;
+      }
+
+      .grid-2, .grid-3, .grid-4, .grid-12,
+      .slide3-bugs-grid, .slide10-subgrid, .slide12-main-grid,
+      .calc-box {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+
+      .col-4, .col-5, .col-6, .col-7, .col-8 {
+        grid-column: span 1 !important;
+      }
+
+      .card { padding: 15px 16px; }
+      .card-title { font-size: 16px; }
+      .card-text, .bullet-list li { font-size: 14px; line-height: 1.58; }
+      .callout-bar { font-size: 13.5px; padding: 12px 14px; align-items: flex-start; }
+
+      /* Slide 1 & 12 Cover/Closing Mobile */
+      .cover-content { padding: 24px 18px !important; gap: 18px; }
+      .cover-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .cover-logo-ring { width: 52px !important; height: 52px !important; }
+      .cover-company-name { font-size: 17px; }
+      .cover-tag { font-size: 10.5px; padding: 5px 11px; }
+      .cover-hero { margin: 4px 0; }
+      .cover-title { font-size: 27px; line-height: 1.28; }
+      .cover-subtitle { font-size: 14.5px; }
+      .cover-pill { font-size: 12px; padding: 5px 10px; }
+      .cover-bottom { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 16px; }
+      .cover-bottom .cover-meta-box { text-align: left !important; }
+      .slide-closing h2 { font-size: 27px !important; }
+      .contact-card { padding: 18px !important; }
+
+      /* Slide 5 Security Table -> Mobile Stacked Cards */
+      table.clean-table, table.clean-table thead, table.clean-table tbody,
+      table.clean-table th, table.clean-table td, table.clean-table tr {
+        display: block;
+        width: 100%;
+      }
+      table.clean-table { border: none; background: transparent; }
+      table.clean-table thead { display: none; }
+      table.clean-table tr {
+        background: #fff !important;
+        border: 1px solid #CBD5E1;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+      }
+      table.clean-table tr:last-child { margin-bottom: 0; }
+      table.clean-table td {
+        border-bottom: 1px dashed #E2E8F0;
+        padding: 7px 0;
+        font-size: 13.5px;
+        background: transparent !important;
+      }
+      table.clean-table td:last-child { border-bottom: none; padding-bottom: 2px; }
+      table.clean-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        color: #64748B;
+        margin-bottom: 3px;
+      }
+
+      /* Slide 8 LTV Calculator Mobile */
+      .ltv-result-grid { grid-template-columns: 1fr 1fr; }
+      .ltv-val { font-size: 19px; }
+      .ltv-metric.highlight .ltv-val { font-size: 24px; }
+      input[type="range"] { height: 28px; }
+
+      /* Slide 10 Wizard Mobile */
+      .wiz-btn { padding: 10px 13px; font-size: 13.5px; flex: 1 1 auto; text-align: center; }
+      .slide10-cta-box { flex-direction: column; align-items: stretch; text-align: left; }
+      .slide10-cta-box a { text-align: center; padding: 11px 16px !important; font-size: 14px !important; }
+
+
+      *, *::before, *::after { min-width: 0; max-width: 100%; }
+      .slide, .card, .callout-bar, .slide-header, .slide-body, .slide-footer, .cover-content {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .slide-header { flex-wrap: nowrap; }
+      .sh-left { flex: 1; min-width: 0; }
+      .sh-right { flex-shrink: 0; }
+      .cover-pills { gap: 6px; }
+      .cover-pill { font-size: 11.5px; }
+      .gauge-card { padding: 12px 14px; }
+      .mobile-topbar { width: 100%; max-width: 100vw; box-sizing: border-box; }
+      .mt-brand { flex: 1; min-width: 0; }
+
+      /* Overview Modal Mobile */
+      .overview-modal { padding: 18px 14px; }
+      .overview-grid { grid-template-columns: 1fr !important; gap: 10px; }
+    }
+
+    /* ============================================================
+       PRINT / HD 16:9 PDF EXPORT RULES
+       ============================================================ */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .control-bar, .overview-modal, .mobile-topbar {
+        display: none !important;
+      }
+
+      .viewer-shell {
+        display: block !important;
+        width: 1280px !important;
+        height: auto !important;
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .stage-wrapper {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+      }
+
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Sticky Top Bar (visible <= 900px) -->
+  <header class="mobile-topbar" aria-label="手機導覽列">
+    <div class="mt-brand">
+      <img src="./zst-logo.jpg" alt="ZST" />
+      <div>
+        <div class="mt-title">宮黛科技官網分析簡報</div>
+        <div class="mt-sub">臻達系統科技｜業務總監 Robin Lo</div>
+      </div>
+    </div>
+    <div class="mt-actions">
+      <button class="mt-btn" id="btnMobOverview">☰ 目錄</button>
+      <a class="mt-btn" href="gungdai-website-audit.pdf" target="_blank" rel="noopener" id="btnMobPdf">PDF</a>
+      <a class="mt-btn primary" href="#slide-contact" id="btnMobContact">聯繫</a>
+    </div>
+  </header>
+
+  <div class="viewer-shell">
+    <div class="stage-wrapper" id="stageWrapper">
+
+      <!-- ========================================================
+           SLIDE 1: COVER
+           ======================================================== -->
+      <section class="slide slide-cover active" data-title="封面｜宮黛科技官網分析與策略簡報" data-desc="臻達系統科技 業務總監 Robin Lo 專呈">
+        <svg class="cover-bg-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="1120" cy="140" r="260" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.45"/>
+          <circle cx="1120" cy="140" r="360" stroke="#60A5FA" stroke-width="1.2" stroke-opacity="0.3"/>
+          <circle cx="1120" cy="140" r="470" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.2"/>
+          <path d="M0 590 C 260 510, 480 680, 760 590 C 980 520, 1140 580, 1280 530 L 1280 720 L 0 720 Z" fill="url(#waterWave)"/>
+          <defs>
+            <linearGradient id="waterWave" x1="0" y1="520" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" stop-opacity="0.25"/>
+              <stop offset="1" stop-color="#234594" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="cover-content">
+          <div class="cover-top">
+            <div class="cover-brand-lockup">
+              <div class="cover-logo-ring">
+                <img src="./zst-logo.jpg" alt="ZST 臻達系統科技 Logo" />
+              </div>
+              <div>
+                <div class="cover-company-name">臻達系統科技股份有限公司</div>
+                <div class="cover-company-en">Zhenta System Technology</div>
+              </div>
+            </div>
+            <div class="cover-tag">EXECUTIVE DIGITAL AUDIT &amp; GROWTH STRATEGY</div>
+          </div>
+
+          <div class="cover-hero">
+            <div class="cover-eyebrow">官網深度體檢 × 資安評估 × 台灣淨水市場增長藍圖</div>
+            <h1 class="cover-title">宮黛科技（GUNGDAI）<br/><span>官網數位體檢</span>與台灣市場策略建議</h1>
+            <p class="cover-subtitle">
+              從品牌視覺、SEO 搜尋獲客、PHP 資安風險，到台灣淨水市場的「濾芯訂閱 LTV」與「室內設計師通路」，協助宮黛將官網從舊型錄升級為 24 小時精品業績引擎。
+            </p>
+            <div class="cover-pills">
+              <span class="cover-pill">🔍 實測網址：gungdai.com.tw</span>
+              <span class="cover-pill">🛡️ PHP 架構與資安診斷</span>
+              <span class="cover-pill">💧 台灣淨水市場實戰策略</span>
+              <span class="cover-pill">🤖 Graphify AI 標準開發工作流</span>
+            </div>
+          </div>
+
+          <div class="cover-bottom">
+            <div class="cover-meta-box">
+              <div class="cover-meta-label">專呈對象 Prepared For</div>
+              <div class="cover-meta-val">宮黛科技股份有限公司｜Jerry Lin</div>
+              <div class="cover-meta-sub">分析基準：gungdai.com.tw 線上實地檢測與 2026–2027 台灣市場調研</div>
+            </div>
+            <div class="cover-meta-box" style="text-align: right;">
+              <div class="cover-meta-label">報告單位 Presented By</div>
+              <div class="cover-meta-val">臻達系統科技｜業務總監 Robin Lo</div>
+              <div class="cover-meta-sub">Mobile &amp; WhatsApp：+886-927-3708687　｜　Email：robin@zhenta-tech.com</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 2: EXECUTIVE SUMMARY
+           ======================================================== -->
+      <section class="slide" data-title="執行摘要｜1 分鐘看懂核心結論" data-desc="四大健康指標與三個最關鍵的決策結論">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">01 · EXECUTIVE SUMMARY</div>
+            <h2 class="sh-title">執行摘要：1 分鐘看懂宮黛官網現況與最大機會</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">02 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <!-- 4 Health Gauges -->
+          <div class="grid-4">
+            <div class="gauge-card">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#D97706" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="97" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-num">45</div>
+              </div>
+              <div>
+                <div class="badge amber" style="margin-bottom:4px;">體驗落差</div>
+                <div style="font-size:14px;font-weight:800;color:#0F172A;">品牌視覺＆閱讀體驗</div>
+                <div style="font-size:11.8px;color:#64748B;margin-top:2px;">精品定位卻有破版與隱形字</div>
+              </div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#DC2626" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="132" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-num" style="color:#DC2626;">25</div>
+              </div>
+              <div>
+                <div class="badge red" style="margin-bottom:4px;">極度可惜</div>
+                <div style="font-size:14px;font-weight:800;color:#0F172A;">SEO 自然搜尋體質</div>
+                <div style="font-size:11.8px;color:#64748B;margin-top:2px;">全站同標題、零 H1 結構</div>
+              </div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#DC2626" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="120" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-num" style="color:#DC2626;">高</div>
+              </div>
+              <div>
+                <div class="badge red" style="margin-bottom:4px;">資安紅燈</div>
+                <div style="font-size:14px;font-weight:800;color:#0F172A;">PHP 舊套版資安風險</div>
+                <div style="font-size:11.8px;color:#64748B;margin-top:2px;">2017 架構＋保固客戶個資</div>
+              </div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="34" cy="34" r="28" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="106" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-num" style="color:#0284C7;">40</div>
+              </div>
+              <div>
+                <div class="badge aqua" style="margin-bottom:4px;">金礦待挖</div>
+                <div style="font-size:14px;font-weight:800;color:#0F172A;">商業轉換＆濾芯留存</div>
+                <div style="font-size:11.8px;color:#64748B;margin-top:2px;">缺選機引導與濾芯回購閉環</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Core Executive Conclusions -->
+          <div class="grid-3" style="flex:1;">
+            <div class="card danger-tint">
+              <span class="badge red">核心問題一：品牌折價</span>
+              <div class="card-title">產品是「精品家電級」，<br/>官網卻停留在「2017 傳產級」</div>
+              <ul class="bullet-list red">
+                <li>宮黛已迎來十週年並進駐台中大遠百，主打「隱形廚房工藝美學」。</li>
+                <li>但官網出現黑底黑字、白底白字、桌機跑出手機選單等失修細節，直接折損高單價產品的信任感。</li>
+                <li>Google 搜尋幾乎讀不到產品規格，把大量免付費精準客群拱手讓給經銷商與競品。</li>
+              </ul>
+            </div>
+
+            <div class="card blue-tint">
+              <span class="badge blue">核心決策二：強烈建議改版</span>
+              <div class="card-title">不要在舊 PHP 套版修補，<br/>採「兩階段全面升級」最划算</div>
+              <ul class="bullet-list">
+                <li>官網使用舊版 Buyersline 套版與 2017 年 jQuery 3.2.1，且每頁皆有腳本報錯。</li>
+                <li>因內建「保固登入／查詢」涉及客戶個資，<strong>建議第 1–2 週先加 WAF 止血</strong>，接著用 2–3 個月徹底改版。</li>
+                <li>改版導入 <strong>Graphify AI 標準開發工作流</strong>，讓規格書與程式碼同步，未來維護成本大降。</li>
+              </ul>
+            </div>
+
+            <div class="card ok-tint">
+              <span class="badge green">核心商機三：十年現金流</span>
+              <div class="card-title">台灣市場破局關鍵：<br/>「濾芯訂閱＋設計師通路」</div>
+              <ul class="bullet-list green">
+                <li>淨水業最大利潤不在主機一次買賣，而在<strong>十年濾芯回購與大保養</strong>。</li>
+                <li>用 <strong>LINE 保固綁定＋自動到期推播</strong> 鎖回原廠耗材營收，對標櫻花 iCare 服務。</li>
+                <li>官網增設<strong>設計師 CAD 下載專區</strong>與<strong>30 秒智慧選機</strong>，從裝潢期直接攔截高客單訂單。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-bar navy">
+            <div class="callout-icon" style="background:rgba(56,189,248,0.22);color:#38BDF8;">★</div>
+            <div>
+              <strong>給 Jerry Lin 的一句話總結：</strong>宮黛的產品工藝與外型美學在台灣已具備一線精品競爭力，<strong>「官網改版＋LINE 濾芯會員閉環」是投資報酬率最高、最能快速拉開與同業差距的成長槓桿。</strong>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 3: BRAND & UX GAP
+           ======================================================== -->
+      <section class="slide" data-title="品牌與 UX 體檢｜精品定位 vs 舊站落差" data-desc="實地檢測 gungdai.com.tw 的 4 大視覺與操作扣分點">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">02 · BRAND &amp; UX AUDIT</div>
+            <h2 class="sh-title">官網體驗體檢：精品級產品，為何在官網被扣分？</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">03 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: Brand Promise -->
+            <div class="card navy col-5" style="justify-content: space-between;">
+              <div>
+                <span class="badge dark" style="margin-bottom:10px;">宮黛的真實品牌實力</span>
+                <div class="card-title" style="font-size:20px;margin-bottom:10px;">高階廚衛美學與工藝領先者</div>
+                <ul class="bullet-list light" style="gap:10px;">
+                  <li><strong>品牌定位高階</strong>：主打「時尚精品家電的代名詞」、「隱形廚房」美學，邁入品牌十週年。</li>
+                  <li><strong>產品競爭力強</strong>：涵蓋 GD-600/800 櫥下雙三溫、GD X-STAR / Twinkle 氣泡水機、GD IZERO 無桶直輸 RO、GD SOLO 商務立地機。</li>
+                  <li><strong>線下版圖亮眼</strong>：進駐台中大遠百專櫃，參與台灣室內設計博覽會、上海水展與歐洲水論壇曝光。</li>
+                  <li><strong>工藝口碑扎實</strong>：ST-316 醫療級不鏽鋼觸控龍頭、專利蒸氣回收、100% 台灣製造。</li>
+                </ul>
+              </div>
+              <div style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:12px 14px;font-size:12.8px;line-height:1.5;color:#E0F2FE;">
+                <strong>關鍵洞察：</strong>消費者買 3～8 萬元櫥下飲水機前，90% 會先上官網查證品牌格調。官網就是品牌的「第一間旗艦專櫃」。
+              </div>
+            </div>
+
+            <!-- Right: 4 Observed UX Bugs -->
+            <div class="col-7 slide3-bugs-grid">
+              <div class="card compact danger-tint">
+                <span class="badge red">實測問題 1｜閱讀障礙</span>
+                <div class="card-title" style="font-size:15px;">文字對比度嚴重破版</div>
+                <div class="bug-visual">
+                  <div class="bug-preview-dark">【以人為本】黑字壓深色廚房圖（幾乎看不見）</div>
+                  <div class="bug-preview-white">創新思維的時尚家電品牌（白字配白底隱形）</div>
+                </div>
+                <p class="card-text" style="font-size:12.4px;"><code>about_tw_1.php</code> 首屏與「品牌優勢」區塊皆出現文字幾乎消失的狀況，聯絡表單欄位框線也過淡。</p>
+              </div>
+
+              <div class="card compact danger-tint">
+                <span class="badge red">實測問題 2｜版面錯亂</span>
+                <div class="card-title" style="font-size:15px;">桌機顯示手機介面＋元件遮擋</div>
+                <ul class="bullet-list red" style="gap:5px;">
+                  <li style="font-size:12.4px;">寬螢幕桌機仍出現手機版漢堡選單與底部紅色工具列。</li>
+                  <li style="font-size:12.4px;">商品頁右側浮動 LINE 圖示直接遮擋產品特色文字。</li>
+                  <li style="font-size:12.4px;">換頁出現全白 <code>loading.gif</code> 遮罩與滑動空白斷層，體感卡頓。</li>
+                </ul>
+              </div>
+
+              <div class="card compact warn-tint">
+                <span class="badge amber">實測問題 3｜信任缺口</span>
+                <div class="card-title" style="font-size:15px;">品牌頁缺乏權威檢驗背書</div>
+                <ul class="bullet-list" style="gap:5px;">
+                  <li style="font-size:12.4px;"><code>about_tw_1.php</code> 只有理念文字，未見 ISO、NSF、SGS 檢驗報告、CNS 節能標章與專利證號。</li>
+                  <li style="font-size:12.4px;">缺乏建案／知名室內設計師實景案例，難以說服挑剔的高資產裝潢客群。</li>
+                </ul>
+              </div>
+
+              <div class="card compact warn-tint">
+                <span class="badge amber">實測問題 4｜轉換斷裂</span>
+                <div class="card-title" style="font-size:15px;">高摩擦詢問流程＋社群斷鏈</div>
+                <ul class="bullet-list" style="gap:5px;">
+                  <li style="font-size:12.4px;">僅有傳統「詢問車」與 12 格聯絡表單＋圖形驗證碼，手機客群極易中途放棄。</li>
+                  <li style="font-size:12.4px;">頁首頁尾找不到 Facebook / Instagram 社群入口，也沒有公開體驗據點與濾芯購買入口。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-bar blue">
+            <div class="callout-icon" style="background:#234594;color:#fff;">!</div>
+            <div>
+              <strong>白話來說：</strong>宮黛線下已經進駐百貨專櫃、打精品路線，但官網還穿著 9 年前的舊制服，導致「還沒跟業務談，品牌印象先被扣 30 分」。
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 4: SEO & ORGANIC TRAFFIC AUDIT
+           ======================================================== -->
+      <section class="slide" data-title="SEO 搜尋體檢｜白白流失的免費精準流量" data-desc="全站撞名、零 H1 標籤與純圖規格造成的流量黑洞">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">03 · SEO &amp; SEARCH VISIBILITY</div>
+            <h2 class="sh-title">SEO 深度體檢：Google 幾乎「讀不懂」宮黛在賣什麼</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">04 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <!-- 4 SEO Defects -->
+          <div class="grid-4">
+            <div class="card compact danger-tint">
+              <div style="font-size:28px;font-weight:900;color:#DC2626;">100%</div>
+              <div class="card-title" style="font-size:14.5px;">全站標題撞名</div>
+              <p class="card-text" style="font-size:12.3px;">首頁、品牌故事、櫥下機分類、GD X-STAR 內頁的 <code>&lt;title&gt;</code> 竟然全都只寫「宮黛科技股份有限公司」。</p>
+            </div>
+            <div class="card compact danger-tint">
+              <div style="font-size:28px;font-weight:900;color:#DC2626;">0 個</div>
+              <div class="card-title" style="font-size:14.5px;">H1 / H2 / H3 標題</div>
+              <p class="card-text" style="font-size:12.3px;">實測多頁 HTML 語意標題數皆為 0，全用普通文字區塊堆疊，搜尋引擎無法辨識重點關鍵字。</p>
+            </div>
+            <div class="card compact danger-tint">
+              <div style="font-size:28px;font-weight:900;color:#DC2626;">空白</div>
+              <div class="card-title" style="font-size:14.5px;">Meta 描述＆圖片 Alt</div>
+              <p class="card-text" style="font-size:12.3px;"><code>meta description</code> 為空；商品規格全做成長條 JPG 圖且 <code>alt=""</code>，Google 根本看不到型號與功能。</p>
+            </div>
+            <div class="card compact warn-tint">
+              <div style="font-size:28px;font-weight:900;color:#D97706;">?id=134</div>
+              <div class="card-title" style="font-size:14.5px;">舊式動態參數網址</div>
+              <p class="card-text" style="font-size:12.3px;"><code>productdetail_tw.php?id=134</code> 不具語意，不利 Google 權重累積，分享到 LINE 也不直覺。</p>
+            </div>
+          </div>
+
+          <!-- Before vs After Google Search Visual -->
+          <div class="grid-2" style="flex:1;">
+            <div class="card" style="border-color:#FECACA;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge red">現況：Google 看到的宮黛</span>
+                <span style="font-size:12px;color:#DC2626;font-weight:700;">高意圖客戶被別人攔走</span>
+              </div>
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-top:4px;">
+                <div style="font-size:11.5px;color:#64748B;">https://www.gungdai.com.tw/productdetail_tw.php?id=134</div>
+                <div style="font-size:16px;color:#1A0DAB;font-weight:700;margin:2px 0;">宮黛科技股份有限公司</div>
+                <div style="font-size:12.3px;color:#475569;line-height:1.45;">（因缺少 Meta 描述與文字規格，Google 只能亂抓頁尾電話或零碎字句顯示，點擊率極低…）</div>
+              </div>
+              <ul class="bullet-list red" style="margin-top:4px;">
+                <li>消費者搜「櫥下氣泡水機推薦」、「廚下三溫飲水機」時，官網幾乎排不上第一頁。</li>
+                <li>搜「宮黛 GD-600 濾芯」時，流量反而流向 momo、外部經銷商或副廠耗材賣家。</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-color:#A7F3D0;background:linear-gradient(180deg,#F0FDF9 0%,#FFFFFF 100%);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge green">改版後：高轉換搜尋攔截</span>
+                <span style="font-size:12px;color:#059669;font-weight:700;">免費流量 24H 自動進門</span>
+              </div>
+              <div style="background:#FFFFFF;border:1px solid #A7F3D0;border-radius:10px;padding:12px 14px;margin-top:4px;">
+                <div style="font-size:11.5px;color:#059669;font-weight:600;">https://www.gungdai.com.tw/products/gd-x-star-sparkling</div>
+                <div style="font-size:16px;color:#1A0DAB;font-weight:700;margin:2px 0;">GD X-STAR 櫥下型冰溫熱氣泡水機｜四機一體・ST-316 觸控龍頭｜宮黛 GUNGDAI</div>
+                <div style="font-size:12.3px;color:#334155;line-height:1.45;">台灣製造隱形廚房首選！整合冰水、常溫、熱水與綿密氣泡水，附開孔尺寸 CAD 下載、全台專櫃預約試飲與原廠濾芯定期配。</div>
+              </div>
+              <ul class="bullet-list green" style="margin-top:4px;">
+                <li>精準搶攻 <strong>PFAS 過濾、無桶直輸 RO、60℃ 泡奶定溫、居家氣泡水機、硬水抑垢濾芯</strong> 等高轉換關鍵字。</li>
+                <li>自然搜尋流量提升後，能大幅降低 FB / Google 付費廣告依賴度。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-bar blue">
+            <div class="callout-icon" style="background:#0284C7;color:#fff;">💡</div>
+            <div>
+              <strong>專家評語：</strong>在淨水設備這種「高單價、搜尋研究期長」的產業，<strong>做好 SEO 就等於免費在台北、台中、高雄黃金地段開了 24 小時不打烊的專櫃。</strong>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 5: PHP SECURITY & TECH RISK
+           ======================================================== -->
+      <section class="slide" data-title="PHP 技術與資安評估｜5 大紅燈風險" data-desc="為何舊版套版 PHP 與保固客戶個資是當前最高警訊">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">04 · TECHNOLOGY &amp; CYBERSECURITY</div>
+            <h2 class="sh-title">PHP 網站有資安疑慮嗎？——實測發現的 5 大風險紅燈</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">05 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="callout-bar danger">
+            <div class="callout-icon" style="background:#DC2626;color:#fff;">🛡️</div>
+            <div>
+              <strong>先講白話結論：</strong>問題<strong>不是「用 PHP 就一定不安全」</strong>（現代 PHP 8.3/8.4 依然安全穩定），真正的風險在於宮黛官網使用的是 <strong>2017 年代台灣老舊套版系統（Buyersline 百威架構）＋過時套件＋明顯缺乏維護</strong>！
+            </div>
+          </div>
+
+          <table class="clean-table" style="flex:1;">
+            <thead>
+              <tr>
+                <th style="width:18%;">資安／技術項目</th>
+                <th style="width:12%;">風險等級</th>
+                <th style="width:36%;">實地檢視發現（白話說明）</th>
+                <th style="width:34%;">對公司營運的實際威脅</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="資安／技術項目"><strong>1. 保固＆表單個資外洩</strong></td>
+                <td data-label="風險等級"><span class="badge red">🔴 極高風險</span></td>
+                <td data-label="實地檢視發現（白話說明）">官網設有「保固登入 (<code>warrantyLogin_tw.php</code>)」、「保固查詢」與 12 格聯絡表單，直接收集客戶姓名、手機、地址與購機紀錄。</td>
+                <td data-label="對公司營運的實際威脅">若資料庫遭竊或網站被植入詐騙轉址，直接觸犯台灣<strong>《個人資料保護法》</strong>並重創十年品牌商譽。</td>
+              </tr>
+              <tr>
+                <td data-label="資安／技術項目"><strong>2. PHP 版本恐已過期</strong></td>
+                <td data-label="風險等級"><span class="badge red">🔴 高風險</span></td>
+                <td data-label="實地檢視發現（白話說明）">2017 年代 Buyersline 套版（<code>css_v4</code>/<code>js_v4</code>）極常仍運行在 PHP 5.6 或 7.x，官方早已停止安全漏洞修補（EOL）。</td>
+                <td data-label="對公司營運的實際威脅">駭客可用公開自動化工具掃描入侵，無需高深技術即可奪取主機權限。</td>
+              </tr>
+              <tr>
+                <td data-label="資安／技術項目"><strong>3. 前端套件過時＆報錯</strong></td>
+                <td data-label="風險等級"><span class="badge red">🔴 高風險</span></td>
+                <td data-label="實地檢視發現（白話說明）">使用 2017 年 <strong>jQuery 3.2.1</strong>（具已知 XSS 弱點）與 FontAwesome 4.7；每頁 Console 皆跳出 <code>index_tw.php</code> 腳本遭拒錯誤。</td>
+                <td data-label="對公司營運的實際威脅">明顯缺乏工程維護；過時前端函式庫易遭跨站腳本（XSS）利用，竊取管理員或訪客資料。</td>
+              </tr>
+              <tr>
+                <td data-label="資安／技術項目"><strong>4. 動態網址注入弱點</strong></td>
+                <td data-label="風險等級"><span class="badge amber">🟠 中高風險</span></td>
+                <td data-label="實地檢視發現（白話說明）">大量使用 <code>product_tw.php?id=87</code> 等舊式參數傳遞；若舊程式碼未落實參數化查詢（Prepared Statements）風險極高。</td>
+                <td data-label="對公司營運的實際威脅">易遭受 SQL Injection（資料庫隱碼攻擊），導致商品資料遭竄改或客戶資料整包流出。</td>
+              </tr>
+              <tr>
+                <td data-label="資安／技術項目"><strong>5. 防護機制老舊單薄</strong></td>
+                <td data-label="風險等級"><span class="badge amber">🟠 中風險</span></td>
+                <td data-label="實地檢視發現（白話說明）">表單採傳統自製圖形驗證碼（<code>captcha.php</code>），未見現代 Cloudflare WAF 防護與完善隱私權／Cookie 聲明。</td>
+                <td data-label="對公司營運的實際威脅">易遭機器人狂洗垃圾詢價單，或暴力猜測保固查詢頁面，增加客服負擔與合規漏洞。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout-bar blue" style="padding:10px 16px;">
+            <div class="callout-icon" style="background:#234594;color:#fff;width:28px;height:28px;font-size:14px;">✓</div>
+            <div style="font-size:13px;">
+              <strong>立刻可做的資安自檢動作：</strong>請 Jerry Lin 本週先詢問現有網站廠商三件事——① 目前主機 PHP 版本為何？ ② 保固與表單資料是否加密且定期異地備份？ ③ 後台登入是否有獨立網址與雙重驗證（2FA）？
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 6: UPDATE VS REBUILD DECISION
+           ======================================================== -->
+      <section class="slide" data-title="更新還是改版？｜兩階段升級方案" data-desc="局部修補 vs 架構級改版比較，與最務實的兩階段路線">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">05 · MODERNIZATION STRATEGY</div>
+            <h2 class="sh-title">該「局部更新」還是「全面改版」？——最省錢的兩階段解法</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">06 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <!-- Comparison -->
+          <div class="grid-2">
+            <div class="card danger-tint">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge red">方案 A｜在舊套版上局部修補</span>
+                <span style="font-size:12.5px;font-weight:800;color:#DC2626;">❌ 不推薦</span>
+              </div>
+              <div class="card-title">就像把 15 年老車烤漆，引擎和底盤還是舊的</div>
+              <ul class="bullet-list red">
+                <li><strong>綁定舊廠商</strong>：Buyersline 套版封閉性高，改功能貴、彈性低。</li>
+                <li><strong>治標不治本</strong>：無法根本解決手機版體驗、動態網址 SEO 與資料整合。</li>
+                <li><strong>無法串接新商模</strong>：難以整合 LINE 保固自動提醒、濾芯定期配與選機精靈。</li>
+              </ul>
+            </div>
+
+            <div class="card ok-tint">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge green">方案 B｜兩階段架構級全面改版</span>
+                <span style="font-size:12.5px;font-weight:800;color:#059669;">✅ 強烈推薦</span>
+              </div>
+              <div class="card-title">先 2 週快速止血，再 2–3 個月打造下一個十年的精品官網</div>
+              <ul class="bullet-list green">
+                <li><strong>資安與速度雙升級</strong>：靜態化＋Cloudflare 邊緣防護，防駭又秒開。</li>
+                <li><strong>SEO 天生滿分</strong>：語意化網址、獨立標題、文字化規格表，自然排名衝第一頁。</li>
+                <li><strong>模組化擴充</strong>：輕鬆串接 LINE OA、濾芯商城與經銷商系統，資產歸公司所有。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Two-Phase Architecture Visual -->
+          <div class="card blue-tint" style="flex:1;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="card-title" style="font-size:16px;color:#234594;">推薦落地架構：兩階段零中斷升級藍圖</div>
+              <span class="badge blue">兼顧短期安全 × 長期業績成長</span>
+            </div>
+
+            <div class="grid-12" style="align-items:stretch;margin-top:4px;">
+              <div class="card compact col-5" style="border-left:4px solid #D97706;">
+                <span class="badge amber">階段一：立即止血（第 1–2 週）</span>
+                <ul class="bullet-list" style="margin-top:4px;gap:5px;">
+                  <li style="font-size:12.6px;"><strong>掛載 Cloudflare WAF / CDN</strong>：立即阻擋常見 SQL 注入與惡意掃描。</li>
+                  <li style="font-size:12.6px;"><strong>修復致命視覺 Bug</strong>：修正 <code>about_tw_1.php</code> 黑字黑底、白字白底與腳本報錯。</li>
+                  <li style="font-size:12.6px;"><strong>基礎 SEO 搶救</strong>：補上重點頁面的獨立 <code>&lt;title&gt;</code>、Meta 描述與 H1。</li>
+                  <li style="font-size:12.6px;"><strong>個資與版本盤點</strong>：確認 PHP 版本與保固資料庫完整備份。</li>
+                </ul>
+              </div>
+
+              <div class="card compact col-7" style="border-left:4px solid #059669;">
+                <span class="badge green">階段二：現代化全面改版（第 3–12 週）</span>
+                <div class="grid-2" style="gap:10px;margin-top:4px;">
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:10px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#234594;margin-bottom:4px;">🌐 品牌旗艦官網（前台＋CMS）</div>
+                    <div style="font-size:12px;color:#475569;line-height:1.45;">
+                      採用 <strong>Next.js / Astro + Headless CMS</strong>（或現代 Laravel），部署於 Cloudflare，極速載入、高安全、行銷人員可自行改圖文。
+                    </div>
+                  </div>
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:10px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#059669;margin-bottom:4px;">🛒 濾芯商城＆會員（SaaS 串接）</div>
+                    <div style="font-size:12px;color:#475569;line-height:1.45;">
+                      串接 <strong>SHOPLINE / Shopify / Cyberbiz</strong> 處理金流、電子發票與濾芯定期配，免自擔金流資安風險，並直連 LINE OA。
+                    </div>
+                  </div>
+                </div>
+                <div style="font-size:12.2px;color:#065F46;background:#ECFDF5;padding:7px 11px;border-radius:8px;margin-top:6px;">
+                  <strong>關鍵原則：</strong>改版上線時務必做好 <strong>301 網址轉址對應</strong>，完整承接舊網址（<code>?id=</code>）既有的搜尋權重與外部連結！
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 7: TAIWAN MARKET & COMPETITIVE POSITIONING
+           ======================================================== -->
+      <section class="slide" data-title="台灣市場定位｜競品地圖與宮黛破局點" data-desc="2026–2027 台灣櫥下淨水趨勢與五大競品攻防">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">06 · TAIWAN MARKET LANDSCAPE</div>
+            <h2 class="sh-title">台灣淨水市場競爭地圖：宮黛如何拉開差異化優勢？</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">07 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: 2x2 Positioning Matrix SVG -->
+            <div class="card col-6" style="justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="card-title" style="font-size:15.5px;">台灣櫥下淨水品牌定位矩陣</div>
+                <span class="badge aqua">2026–2027 市場格局</span>
+              </div>
+
+              <svg viewBox="0 0 520 340" style="width:100%;height:auto;max-height:330px;" xmlns="http://www.w3.org/2000/svg">
+                <!-- Quadrant backgrounds -->
+                <rect x="40" y="20" width="220" height="145" fill="#F8FAFC" rx="6"/>
+                <rect x="260" y="20" width="230" height="145" fill="#E0F2FE" fill-opacity="0.55" rx="6"/>
+                <rect x="40" y="165" width="220" height="145" fill="#F8FAFC" rx="6"/>
+                <rect x="260" y="165" width="230" height="145" fill="#F1F5F9" rx="6"/>
+                <!-- Axes -->
+                <line x1="260" y1="18" x2="260" y2="312" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="38" y1="165" x2="492" y2="165" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <!-- Axis Labels -->
+                <text x="260" y="13" text-anchor="middle" font-size="11.5" font-weight="800" fill="#234594">▲ 高居家美學・精品生活體驗（氣泡水／隱形廚房）</text>
+                <text x="260" y="332" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">▼ 傳統實用・工程／耐用導向</text>
+                <text x="34" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748B" transform="rotate(-90 22 165)">濾芯／單品強</text>
+                <text x="506" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#234594" transform="rotate(90 505 165)">廚衛整合／全服務強</text>
+
+                <!-- Competitors -->
+                <circle cx="145" cy="110" r="24" fill="#64748B" fill-opacity="0.85"/>
+                <text x="145" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Coway</text>
+
+                <circle cx="130" cy="225" r="26" fill="#475569" fill-opacity="0.85"/>
+                <text x="130" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3M</text>
+                <text x="130" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#E2E8F0">愛惠浦</text>
+
+                <circle cx="345" cy="245" r="28" fill="#334155" fill-opacity="0.85"/>
+                <text x="345" y="242" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">賀眾</text>
+                <text x="345" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="#E2E8F0">普德</text>
+
+                <circle cx="425" cy="135" r="30" fill="#0284C7" fill-opacity="0.88"/>
+                <text x="425" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">台灣櫻花</text>
+                <text x="425" y="146" text-anchor="middle" font-size="9.5" fill="#E0F2FE">廚具＋iCare</text>
+
+                <!-- Gungdai Current -> Target Arrow -->
+                <circle cx="290" cy="175" r="19" fill="#DC2626" fill-opacity="0.22" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="290" y="179" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">現況</text>
+
+                <path d="M 304 160 Q 332 120 356 96" stroke="#234594" stroke-width="3" fill="none" marker-end="url(#arrowHead)"/>
+                <defs>
+                  <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#234594"/>
+                  </marker>
+                </defs>
+
+                <!-- Gungdai Target Star -->
+                <circle cx="385" cy="74" r="38" fill="#234594"/>
+                <circle cx="385" cy="74" r="44" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="385" y="69" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">★ 宮黛</text>
+                <text x="385" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BAE6FD">精品飲水第一品牌</text>
+              </svg>
+
+              <div style="font-size:12px;color:#475569;background:#F1F5F9;padding:8px 12px;border-radius:8px;">
+                <strong>黃金戰略移動：</strong>擺脫早期「幫大廠代工／配角加熱器」印象，直接搶佔右上角<strong>「精品廚衛美學 × 原廠訂閱服務」</strong>高溢價象限！
+              </div>
+            </div>
+
+            <!-- Right: Trends & Brand Architecture -->
+            <div class="col-6" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card compact">
+                <span class="badge blue">2026–2027 台灣 4 大消費顯學</span>
+                <ul class="bullet-list" style="margin-top:4px;gap:6px;">
+                  <li><strong>無桶大流量直輸 RO</strong>：告別傳統儲水桶二次污染，節省櫥下空間（主推 <code>GD IZERO</code>）。</li>
+                  <li><strong>淨水＋多溫／氣泡水四機一體</strong>：檯面只留一支觸控龍頭，滿足泡奶、手沖、氣泡飲（主推 <code>GD X-STAR / Twinkle</code>）。</li>
+                  <li><strong>新興污染物焦慮</strong>：消費者高度搜尋 <strong>PFAS、重金屬、微粒、囊胞</strong> 與 NSF 認證。</li>
+                  <li><strong>換芯便利與售後健檢</strong>：消費者比的不只是機價，而是「好不好換芯、原廠找不找得到人」。</li>
+                </ul>
+              </div>
+
+              <div class="card compact blue-tint" style="flex:1;">
+                <span class="badge aqua">雙品牌精準切割（避免消費者混淆）</span>
+                <div class="grid-2" style="gap:10px;margin-top:6px;">
+                  <div style="background:#fff;border:1px solid #C7D9FA;border-radius:10px;padding:10px 12px;">
+                    <div style="font-size:14px;font-weight:900;color:#234594;">GUNGDAI 宮黛（主品牌）</div>
+                    <div style="font-size:12px;color:#475569;margin-top:4px;line-height:1.48;">
+                      鎖定<strong>新屋裝潢、高階廚衛美學、商務空間</strong>。主打隱形廚房、氣泡水生活、ST-316 智慧觸控與 100% 台灣工藝。
+                    </div>
+                  </div>
+                  <div style="background:#fff;border:1px solid #A7F3D0;border-radius:10px;padding:10px 12px;">
+                    <div style="font-size:14px;font-weight:900;color:#059669;">IKASHE 愛蔻淨（副品牌）</div>
+                    <div style="font-size:12px;color:#475569;margin-top:4px;line-height:1.48;">
+                      鎖定<strong>環保純淨、無化學添加、母嬰安心族群</strong>。與主品牌清楚區隔，用獨立故事頁與情境文案溝通。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 8: STRATEGY 1 - LTV FILTER SUBSCRIPTION
+           ======================================================== -->
+      <section class="slide" data-title="成長策略一｜機器賣一次、濾芯賺十年" data-desc="LINE 保固綁定與濾芯定期配 LTV 互動試算器">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">07 · GROWTH ENGINE #1 — RECURRING REVENUE</div>
+            <h2 class="sh-title">台灣市場策略（一）：打造「機器賣一次，濾芯賺十年」訂閱經濟</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">08 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <!-- 4-Step Loop -->
+          <div class="grid-4">
+            <div class="flow-step" style="border-top:3px solid #234594;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="step-num-circle">1</span>
+                <strong style="font-size:14px;color:#0F172A;">裝機掃碼綁定 LINE</strong>
+              </div>
+              <p class="card-text" style="font-size:12.2px;">取代傳統網頁保固表單！師傅裝機完成引導客戶掃 QR Code 綁定 <code>@gungdai</code>，自動建檔機型與濾芯。</p>
+            </div>
+            <div class="flow-step" style="border-top:3px solid #0EA5E9;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="step-num-circle" style="background:#0EA5E9;">2</span>
+                <strong style="font-size:14px;color:#0F172A;">到期前 14 天自動推播</strong>
+              </div>
+              <p class="card-text" style="font-size:12.2px;">系統依裝機日推算 6/12 個月週期，LINE 自動發送專屬濾芯更換提醒，不怕老客戶忘記或流向副廠。</p>
+            </div>
+            <div class="flow-step" style="border-top:3px solid #059669;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="step-num-circle" style="background:#059669;">3</span>
+                <strong style="font-size:14px;color:#0F172A;">一鍵補貨／定期配</strong>
+              </div>
+              <p class="card-text" style="font-size:12.2px;">提供「快拆芯宅配 DIY」或「預約技師到府更換＋大保養」雙選項，一鍵結帳免找客服報型號。</p>
+            </div>
+            <div class="flow-step" style="border-top:3px solid #D97706;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="step-num-circle" style="background:#D97706;">4</span>
+                <strong style="font-size:14px;color:#0F172A;">宮黛尊榮淨水管家</strong>
+              </div>
+              <p class="card-text" style="font-size:12.2px;">對標櫻花 iCare！訂購原廠濾芯年約即享<strong>延長保固＋年度水質 TDS 健檢</strong>，徹底鎖住客戶忠誠度。</p>
+            </div>
+          </div>
+
+          <!-- Interactive LTV Calculator -->
+          <div class="calc-box" style="flex:1;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span class="badge dark">⚡ 互動試算｜濾芯訂閱制 5 年潛在營收模型</span>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <span>每年新增裝機用戶數（台／年）</span>
+                  <strong id="valUnits">1,500 台</strong>
+                </div>
+                <input type="range" id="inUnits" min="500" max="5000" step="100" value="1500" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <span>平均每戶年均原廠濾芯＋保養消費（元／年）</span>
+                  <strong id="valArpu">NT$ 4,500</strong>
+                </div>
+                <input type="range" id="inArpu" min="2500" max="9000" step="500" value="4500" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <span>導入 LINE 自動提醒後之原廠濾芯留存率</span>
+                  <strong id="valRet">65%</strong>
+                </div>
+                <input type="range" id="inRet" min="20" max="90" step="5" value="65" />
+              </div>
+              <div style="font-size:11.5px;color:#93C5FD;margin-top:8px;">
+                * 互動提示：簡報模式可拖曳滑桿即時試算；現行無自動提醒的傳統模式留存率通常僅約 20%–30%。
+              </div>
+            </div>
+
+            <div class="ltv-result-grid">
+              <div class="ltv-metric">
+                <div class="ltv-label">單年度新增耗材年營收</div>
+                <div class="ltv-val" id="outYear1">NT$ 439 萬</div>
+              </div>
+              <div class="ltv-metric">
+                <div class="ltv-label">第 5 年單年穩定現金流</div>
+                <div class="ltv-val" id="outYear5">NT$ 2,194 萬</div>
+              </div>
+              <div class="ltv-metric highlight">
+                <div class="ltv-label">5 年累積原廠濾芯＆大保養總營收（高毛利複利資產）</div>
+                <div class="ltv-val" id="outTotal5">NT$ 6,581 萬元</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-bar ok" style="padding:10px 16px;">
+            <div class="callout-icon" style="background:#059669;color:#fff;width:28px;height:28px;font-size:14px;">$</div>
+            <div style="font-size:13px;">
+              <strong>商業真相：</strong>許多裝了宮黛加熱機的家庭目前外流購買愛惠浦或副廠濾芯——只要把保固跟 LINE 提醒接起來，<strong>不需多花廣告費就能直接把流失的千萬級耗材營收收回來！</strong>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 9: STRATEGY 2 - DESIGNER B2B2C & FORUM PAIN POINTS
+           ======================================================== -->
+      <section class="slide" data-title="成長策略二｜設計師通路＆破解論壇痛點" data-desc="搶佔裝潢黃金決策期，把 PTT/Mobile01 疑慮轉化為信任護城河">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">08 · GROWTH ENGINE #2 — B2B2C &amp; TRUST MOAT</div>
+            <h2 class="sh-title">台灣市場策略（二）：搶攻設計師通路 × 前置破解論壇疑慮</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">09 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;">
+            <!-- Left: Designer & Builder Channel -->
+            <div class="card blue-tint" style="justify-content:space-between;">
+              <div>
+                <span class="badge blue" style="margin-bottom:8px;">B2B2C 黃金轉單引擎</span>
+                <div class="card-title" style="font-size:18px;margin-bottom:8px;">打造「室內設計師・廚具商・建商」專屬工具箱</div>
+                <p class="card-text" style="margin-bottom:10px;">
+                  櫥下飲水機的決策點<strong>不在入住後，而在「裝潢水電拉線前」</strong>。官網讓設計師省事，設計師就會主動幫宮黛推單！
+                </p>
+                <ul class="bullet-list" style="gap:8px;">
+                  <li><strong>一鍵下載工程包</strong>：全系列 CAD / 2D-3D 模型、櫥下最小安裝淨空間、檯面鑽孔直徑與 110V/220V 電源規範。</li>
+                  <li><strong>專案報價與建案實績頁</strong>：展示豪宅／新建案標配案例與設計師合作見證，強化 B2B 議價權。</li>
+                  <li><strong>O2O 線上預約「專櫃試飲」</strong>：整合台中大遠百與全台授權展間，讓客戶現場體驗氣泡水口感與觸控手感，大幅拉高成交率。</li>
+                </ul>
+              </div>
+              <div style="background:#234594;color:#fff;border-radius:10px;padding:11px 14px;font-size:12.5px;line-height:1.48;">
+                <strong>轉換威力：</strong>1 位配合良好的室內設計師，每年平均可穩定帶進 <strong>5～15 組</strong>高單價櫥下飲水機訂單，且客群幾乎不比價！
+              </div>
+            </div>
+
+            <!-- Right: Forum Pain Points Turnaround -->
+            <div class="card" style="justify-content:space-between;border-color:#CBD5E1;">
+              <div>
+                <span class="badge green" style="margin-bottom:8px;">口碑護城河｜反敗為勝</span>
+                <div class="card-title" style="font-size:18px;margin-bottom:8px;">破解 PTT / Mobile01 常見 4 大疑慮，反而贏得超高信任</div>
+                <p class="card-text" style="margin-bottom:10px;">
+                  實測台灣論壇討論，消費者對宮黛的顧慮高度集中於以下 4 點；主動在官網前置說明，既能提升成交又能降客服成本：
+                </p>
+
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:8px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#0F172A;">① 進水水壓不足（&lt;20psi）導致蒸氣回收滴水</div>
+                    <div style="font-size:12px;color:#059669;margin-top:2px;">→ 官網提供「裝機前水壓檢核教學」＋技師標準加壓評估，從源頭消滅客訴。</div>
+                  </div>
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:8px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#0F172A;">② 冰溫熱三溫機「櫥下散熱不良／共振噪音」</div>
+                    <div style="font-size:12px;color:#059669;margin-top:2px;">→ 規格頁提供「櫥櫃透氣孔開孔圖解」給木工與廚具商，大幅延長壓縮機壽命。</div>
+                  </div>
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:8px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#0F172A;">③ 面板出現「--」或「E2」被新手誤以為機器壞掉</div>
+                    <div style="font-size:12px;color:#059669;margin-top:2px;">→ 製作「30 秒自助排解短影音＋QR 貼紙」，清楚說明 <code>--</code> 是節能待機非故障。</div>
+                  </div>
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:8px 12px;">
+                    <div style="font-size:12.8px;font-weight:800;color:#0F172A;">④ 新機初期管線氣味／硬水區水垢問題</div>
+                    <div style="font-size:12px;color:#059669;margin-top:2px;">→ 透明公布 NSF 無毒管材檢驗與「新機排氣沖洗步驟＋硬水區軟水濾芯搭配指南」。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 10: INTERACTIVE DEMO - 30s SMART PICKER
+           ======================================================== -->
+      <section class="slide" data-title="新版官網互動示範｜30 秒智慧選機精靈" data-desc="實際體驗新版官網如何幫消費者選機並直接導入 LINE 成交">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">09 · NEW WEBSITE PROTOTYPE DEMO</div>
+            <h2 class="sh-title">新版官網互動示範：「30 秒宮黛智慧選機精靈」</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">10 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-12" style="flex:1;">
+            <!-- Left: Interactive Controls -->
+            <div class="card col-6" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span class="badge blue">👆 可直接點擊體驗互動邏輯</span>
+                  <span style="font-size:12px;color:#64748B;font-weight:600;">取代傳統 12 格繁瑣表單</span>
+                </div>
+
+                <div style="margin-bottom:13px;">
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">Q1. 您的居住／安裝地區？（系統自動判斷水質硬度）</div>
+                  <div class="wizard-pill-group" data-group="region">
+                    <button class="wiz-btn" data-val="north">北部（軟水區）</button>
+                    <button class="wiz-btn selected" data-val="central">中部（中偏硬水）</button>
+                    <button class="wiz-btn" data-val="south">南部／東部（硬水區）</button>
+                  </div>
+                </div>
+
+                <div style="margin-bottom:13px;">
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">Q2. 最期待的飲水功能？</div>
+                  <div class="wizard-pill-group" data-group="need">
+                    <button class="wiz-btn" data-val="dual">常溫＋熱水（泡奶/泡茶）</button>
+                    <button class="wiz-btn" data-val="triple">冰・溫・熱三溫全能</button>
+                    <button class="wiz-btn selected" data-val="sparkling">冰溫熱＋綿密氣泡水</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">Q3. 使用人數與空間類型？</div>
+                  <div class="wizard-pill-group" data-group="space">
+                    <button class="wiz-btn" data-val="small">1–3 人小家庭／廚下精巧</button>
+                    <button class="wiz-btn selected" data-val="family">4 人以上家庭／中島美學</button>
+                    <button class="wiz-btn" data-val="office">辦公室／商務接待空間</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#EEF3FC;border:1px solid #C7D9FA;border-radius:10px;padding:10px 14px;font-size:12.3px;color:#1E3A8A;line-height:1.48;">
+                <strong>搭配 SEO 內容矩陣：</strong>結合「台灣各縣市水質硬度地圖」專欄（如：台中／高雄防結垢配芯指南），能把自然搜尋客群直接導進此選機精靈，轉換率提升 <strong>2.5～4 倍</strong>！
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Recommendation Card -->
+            <div class="col-6">
+              <div class="wiz-output">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <span class="badge dark">✨ 宮黛 AI 專屬配機結果</span>
+                    <span id="wizWaterBadge" style="font-size:12px;color:#7DD3FC;font-weight:700;">水質偵測：中部中偏硬水</span>
+                  </div>
+                  <div id="wizModel" style="font-size:25px;font-weight:900;color:#38BDF8;line-height:1.25;">GD X-STAR 櫥下型冰溫熱氣泡水機</div>
+                  <div id="wizTagline" style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">四機一體隱形廚房旗艦・隨時暢飲綿密冰涼氣泡水與定溫熱飲</div>
+                </div>
+
+                <div class="slide10-subgrid">
+                  <div style="background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:10px 12px;">
+                    <div style="font-size:11.5px;color:#93C5FD;font-weight:700;">建議搭配原廠濾芯組</div>
+                    <div id="wizFilter" style="font-size:13.2px;font-weight:800;color:#fff;margin-top:3px;line-height:1.4;">GD IZERO 無桶 RO ＋ GD RESIN 抑垢軟水濾芯</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:10px 12px;">
+                    <div style="font-size:11.5px;color:#93C5FD;font-weight:700;">裝機前環境小提醒</div>
+                    <div id="wizInstall" style="font-size:12.6px;color:#E2E8F0;margin-top:3px;line-height:1.4;">建議櫥下預留散熱透氣空間與 20psi 以上水壓</div>
+                  </div>
+                </div>
+
+                <div class="slide10-cta-box">
+                  <div>
+                    <div style="font-size:11.5px;color:#BAE6FD;font-weight:700;">下一步轉換設計（零摩擦留資）</div>
+                    <div style="font-size:13.5px;font-weight:800;color:#fff;margin-top:2px;">一鍵將配機清單傳送至 LINE <code>@gungdai</code> 預約免費評估</div>
+                  </div>
+                  <a href="https://line.me/R/ti/p/@gungdai" target="_blank" rel="noopener" style="background:#06C755;color:#fff;font-size:12.5px;font-weight:800;padding:9px 15px;border-radius:8px;white-space:nowrap;text-decoration:none;display:inline-block;">LINE 專人報價 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 11: GRAPHIFY AI WORKFLOW & 90-DAY ROADMAP
+           ======================================================== -->
+      <section class="slide" data-title="AI 開發工作流＆90 天落地藍圖" data-desc="導入 Graphify 知識圖譜標準工作流與 P0/P1/P2 執行節奏">
+        <header class="slide-header">
+          <div class="sh-left">
+            <div class="sh-kicker">10 · AI ENGINEERING WORKFLOW &amp; 90-DAY ROADMAP</div>
+            <h2 class="sh-title">導入 Graphify 標準 AI 開發工作流 × 90 天落地執行藍圖</h2>
+          </div>
+          <div class="sh-right">
+            <div class="brand-chip"><img src="./zst-logo.jpg" alt="ZST" /><span>臻達系統科技 ZST</span></div>
+            <div class="page-pill">11 / 12</div>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <!-- Top: Graphify 3-Step Workflow -->
+          <div class="card blue-tint compact">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div class="card-title" style="font-size:15.5px;color:#234594;">🤖 臻達標準 AI 開發工作流（搭配 Graphify 知識圖譜）：確保改版高效、零技術債、永不失真</div>
+              <span class="badge blue">AI-Native 交付標準</span>
+            </div>
+            <div class="grid-3" style="gap:12px;">
+              <div class="flow-step">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="step-num-circle">1</span>
+                  <strong style="font-size:13.5px;color:#0F172A;">接手前先建圖 <code>/graphify .</code></strong>
+                </div>
+                <p class="card-text" style="font-size:12.1px;">接手舊 PHP 原始碼或建立新站專案前，先產出全站結構圖譜與架構報告，讓 AI 先看懂全局再開發，避免改 A 壞 B。</p>
+              </div>
+              <div class="flow-step">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="step-num-circle" style="background:#0EA5E9;">2</span>
+                  <strong style="font-size:13.5px;color:#0F172A;">「非程式碼」一併納管建圖</strong>
+                </div>
+                <p class="card-text" style="font-size:12.1px;">把<strong>主機×濾芯相容表、安裝水壓規範、保固 SOP、資料庫 Schema、SEO 地圖</strong>和程式碼放一起建圖，讓 AI 精準對齊業務與程式。</p>
+              </div>
+              <div class="flow-step">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="step-num-circle" style="background:#059669;">3</span>
+                  <strong style="font-size:13.5px;color:#0F172A;">改動後定期 <code>graphify update</code></strong>
+                </div>
+                <p class="card-text" style="font-size:12.1px;">未來每上新款氣泡水機或濾芯規則，即時更新圖譜維持地圖與現況同步，杜絕傳統外包「換工程師就沒人懂」的痛點。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom: 90-Day P0 / P1 / P2 Roadmap -->
+          <div class="grid-3" style="flex:1;">
+            <div class="card compact danger-tint" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="badge red">P0｜立即止血</span>
+                  <span style="font-size:12.5px;font-weight:800;color:#DC2626;">第 1 – 2 週</span>
+                </div>
+                <div class="card-title" style="font-size:15.5px;margin-bottom:6px;">資安防護＋破版緊急搶修</div>
+                <ul class="bullet-list red" style="gap:5px;">
+                  <li style="font-size:12.4px;">盤點 PHP 主機版本與保固資料庫備份</li>
+                  <li style="font-size:12.4px;">導入 Cloudflare WAF 擋惡意掃描</li>
+                  <li style="font-size:12.4px;">修復 <code>about_tw_1.php</code> 隱形字與報錯</li>
+                  <li style="font-size:12.4px;">補齊核心頁面獨立 SEO Title 與 H1</li>
+                </ul>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:#991B1B;background:#FEE2E2;padding:7px 10px;border-radius:8px;">
+                預期成果：消除個資外洩風險與第一印象扣分
+              </div>
+            </div>
+
+            <div class="card compact blue-tint" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="badge blue">P1｜核心改版</span>
+                  <span style="font-size:12.5px;font-weight:800;color:#234594;">第 3 – 10 週</span>
+                </div>
+                <div class="card-title" style="font-size:15.5px;margin-bottom:6px;">精品旗艦官網＋轉換工具上線</div>
+                <ul class="bullet-list" style="gap:5px;">
+                  <li style="font-size:12.4px;">以 Graphify 工作流啟動現代化官網建置</li>
+                  <li style="font-size:12.4px;">上線「30 秒智慧選機精靈」＆產品文字規格</li>
+                  <li style="font-size:12.4px;">建置「設計師／建商 CAD 下載專區」</li>
+                  <li style="font-size:12.4px;">整合 LINE OA 掃碼保固綁定＋301 轉址</li>
+                </ul>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:#1E3A8A;background:#DBEAFE;padding:7px 10px;border-radius:8px;">
+                預期成果：品牌拉升至精品級，打通 B2C＋設計師轉單
+              </div>
+            </div>
+
+            <div class="card compact ok-tint" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="badge green">P2｜業績放大</span>
+                  <span style="font-size:12.5px;font-weight:800;color:#059669;">第 11 – 12 週起</span>
+                </div>
+                <div class="card-title" style="font-size:15.5px;margin-bottom:6px;">濾芯訂閱經濟＋內容獲客飛輪</div>
+                <ul class="bullet-list green" style="gap:5px;">
+                  <li style="font-size:12.4px;">啟動原廠濾芯定期配＋到期 LINE 自動推播</li>
+                  <li style="font-size:12.4px;">推出「宮黛淨水管家」延保／大保養方案</li>
+                  <li style="font-size:12.4px;">發布「台灣水質硬度 SEO 專欄」與排解短影音</li>
+                  <li style="font-size:12.4px;">串聯台中大遠百與全台展間線上預約試飲</li>
+                </ul>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:#065F46;background:#D1FAE5;padding:7px 10px;border-radius:8px;">
+                預期成果：建立高毛利長期現金流與自然搜尋護城河
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>宮黛科技（GUNGDAI）官網分析與台灣市場策略建議</span>
+          <span><strong>臻達系統科技 Zhenta System Technology</strong> ｜ 業務總監 Robin Lo ｜ +886-927-3708687</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 12: CLOSING & CONTACT
+           ======================================================== -->
+      <section class="slide slide-closing" id="slide-contact" data-title="結語與聯繫｜臻達系統科技 Robin Lo" data-desc="下一步合作建議與聯繫方式">
+        <svg class="cover-bg-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="600" r="240" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.38"/>
+          <circle cx="150" cy="600" r="360" stroke="#60A5FA" stroke-width="1.2" stroke-opacity="0.22"/>
+          <circle cx="1140" cy="120" r="220" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.28"/>
+        </svg>
+
+        <div class="cover-content" style="padding:48px 64px;">
+          <div class="cover-top">
+            <div class="cover-tag">THANK YOU · NEXT STEPS FOR GUNGDAI</div>
+            <div class="page-pill" style="background:rgba(255,255,255,0.12);color:#E2E8F0;">12 / 12</div>
+          </div>
+
+          <div class="slide12-main-grid">
+            <div>
+              <div class="cover-eyebrow">攜手開啟宮黛下一個黃金十年</div>
+              <h2 style="font-size:40px;font-weight:900;line-height:1.22;margin-bottom:16px;">
+                讓宮黛的數位體驗，<br/>真正配得上<span>台灣精品工藝</span>
+              </h2>
+              <p style="font-size:16px;color:#CBD5E1;line-height:1.65;margin-bottom:20px;">
+                臻達系統科技結合<strong>現代化系統架構、資安防護、AI 標準開發工作流（Graphify）</strong>與<strong>台灣淨水產業行銷轉單思維</strong>，可依宮黛目前節奏提供從「快速止血」到「旗艦改版與濾芯訂閱系統」的一站式落地協助。
+              </p>
+
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:10px 15px;font-size:14px;">
+                  <strong style="color:#38BDF8;">建議第一步：</strong>安排 30 分鐘線上／實體會議，與 Jerry Lin 確認現有主機與改版優先順序
+                </div>
+                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:10px 15px;font-size:14px;">
+                  <strong style="color:#38BDF8;">建議第二步：</strong>產出新版官網網站地圖（Sitemap）、互動原型與階段式投資預算書
+                </div>
+              </div>
+            </div>
+
+            <!-- Executive Contact Card -->
+            <div class="contact-card" style="flex-direction:column;align-items:flex-start;gap:20px;">
+              <div style="display:flex;align-items:center;gap:18px;width:100%;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.16);">
+                <div class="cover-logo-ring" style="width:74px;height:74px;">
+                  <img src="./zst-logo.jpg" alt="ZST Logo" />
+                </div>
+                <div>
+                  <div style="font-size:22px;font-weight:900;letter-spacing:0.03em;">臻達系統科技</div>
+                  <div style="font-size:13px;color:#93C5FD;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">Zhenta System Technology</div>
+                </div>
+              </div>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <div style="font-size:12px;color:#93C5FD;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">聯絡窗口 Contact</div>
+                  <div style="font-size:24px;font-weight:900;color:#fff;margin-top:2px;">業務總監　Robin Lo</div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px;font-size:15px;">
+                  <div style="display:flex;align-items:center;gap:10px;background:rgba(14,165,233,0.16);border:1px solid rgba(56,189,248,0.35);padding:10px 14px;border-radius:10px;">
+                    <span style="font-size:17px;">📱</span>
+                    <div>
+                      <div style="font-size:11px;color:#BAE6FD;font-weight:700;">Mobile &amp; WhatsApp</div>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                        <a href="tel:+8869273708687" style="font-weight:800;color:#fff;letter-spacing:0.03em;text-decoration:none;">+886-927-3708687</a>
+                        <a href="https://wa.me/8869273708687" target="_blank" rel="noopener" class="quick-action-pill">WhatsApp 聯繫</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:10px 14px;border-radius:10px;">
+                    <span style="font-size:17px;">✉️</span>
+                    <div>
+                      <div style="font-size:11px;color:#93C5FD;font-weight:700;">Email</div>
+                      <a href="mailto:robin@zhenta-tech.com" style="font-weight:800;color:#fff;text-decoration:none;">robin@zhenta-tech.com</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94A3B8;padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);">
+            <span>© 2027 臻達系統科技 Zhenta System Technology. Confidential Proposal for GUNGDAI Technology.</span>
+            <span>支援鍵盤 ← → 換頁 ｜ 點擊下方工具列可總覽全頁或列印 PDF</span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.stage-wrapper -->
+  </div><!-- /.viewer-shell -->
+
+  <!-- Floating Interactive Controls -->
+  <nav class="control-bar" aria-label="簡報控制列">
+    <button class="ctrl-btn" id="btnPrev" title="上一頁 (←)">← 上一頁</button>
+    <div class="progress-dots" id="progressDots"></div>
+    <span class="slide-counter" id="slideCounter">01 / 12</span>
+    <button class="ctrl-btn" id="btnNext" title="下一頁 (→)">下一頁 →</button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btnOverview" title="頁面總覽 (G)">⊞ 總覽</button>
+    <button class="ctrl-btn" id="btnFullscreen" title="全螢幕 (F)">⛶ 全螢幕</button>
+    <button class="ctrl-btn primary" id="btnPrint" title="列印或存為高清 PDF">⬇ 匯出 PDF</button>
+  </nav>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-header">
+      <div>
+        <div style="font-size:12px;color:#38BDF8;font-weight:800;letter-spacing:0.1em;">SLIDE OVERVIEW</div>
+        <h3 style="font-size:22px;font-weight:800;margin-top:2px;">宮黛科技官網分析簡報 — 全頁快速導覽</h3>
+      </div>
+      <button class="ctrl-btn" id="btnCloseOverview">✕ 關閉總覽 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stageWrapper = document.getElementById('stageWrapper');
+      const progressDots = document.getElementById('progressDots');
+      const slideCounter = document.getElementById('slideCounter');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      let current = 0;
+
+      // Build progress dots & overview cards
+      slides.forEach((s, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'p-dot' + (idx === 0 ? ' active' : '');
+        dot.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        dot.addEventListener('click', () => goTo(idx));
+        progressDots.appendChild(dot);
+
+        const card = document.createElement('div');
+        card.className = 'ov-card' + (idx === 0 ? ' current' : '');
+        card.innerHTML = `
+          <div class="ov-num">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+          <div class="ov-title">${s.dataset.title || ''}</div>
+          <div class="ov-desc">${s.dataset.desc || ''}</div>
+        `;
+        card.addEventListener('click', () => {
+          goTo(idx);
+          overviewModal.classList.remove('open');
+        });
+        overviewGrid.appendChild(card);
+      });
+
+      function isMobileMode() {
+        return window.innerWidth <= 900;
+      }
+
+      function goTo(index) {
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+        slides[current].classList.remove('active');
+        current = index;
+        slides[current].classList.add('active');
+        slideCounter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        Array.from(progressDots.children).forEach((d, i) => d.classList.toggle('active', i === current));
+        Array.from(overviewGrid.children).forEach((c, i) => c.classList.toggle('current', i === current));
+        if (isMobileMode()) {
+          slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function scaleStage() {
+        if (isMobileMode()) {
+          stageWrapper.style.transform = '';
+          return;
+        }
+        const padX = 28;
+        const padY = 82;
+        const scaleX = (window.innerWidth - padX) / 1280;
+        const scaleY = (window.innerHeight - padY) / 720;
+        const scale = Math.min(scaleX, scaleY, 1.45);
+        stageWrapper.style.transform = `scale(${Math.max(scale, 0.35)})`;
+      }
+
+      const btnMobOverview = document.getElementById('btnMobOverview');
+      if (btnMobOverview) {
+        btnMobOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
+      }
+
+      window.addEventListener('resize', scaleStage);
+      scaleStage();
+
+      document.getElementById('btnPrev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('btnNext').addEventListener('click', () => goTo(current + 1));
+      document.getElementById('btnOverview').addEventListener('click', () => overviewModal.classList.toggle('open'));
+      document.getElementById('btnCloseOverview').addEventListener('click', () => overviewModal.classList.remove('open'));
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(slides.length - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          overviewModal.classList.toggle('open');
+        } else if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+        } else if (e.key === 'f' || e.key === 'F') {
+          document.getElementById('btnFullscreen').click();
+        }
+      });
+
+      // Slide 8: Interactive LTV Calculator
+      const inUnits = document.getElementById('inUnits');
+      const inArpu = document.getElementById('inArpu');
+      const inRet = document.getElementById('inRet');
+      function updateLtv() {
+        const units = Number(inUnits.value);
+        const arpu = Number(inArpu.value);
+        const ret = Number(inRet.value) / 100;
+        document.getElementById('valUnits').textContent = units.toLocaleString() + ' 台';
+        document.getElementById('valArpu').textContent = 'NT$ ' + arpu.toLocaleString();
+        document.getElementById('valRet').textContent = Math.round(ret * 100) + '%';
+
+        const yr1 = units * arpu * ret;
+        // 5-year cumulative active cohorts (1+2+3+4+5 = 15 cohort-years assuming steady annual additions)
+        const yr5 = yr1 * 5;
+        const total5 = yr1 * 15;
+        const fmtWan = (n) => 'NT$ ' + Math.round(n / 10000).toLocaleString() + ' 萬';
+        document.getElementById('outYear1').textContent = fmtWan(yr1);
+        document.getElementById('outYear5').textContent = fmtWan(yr5);
+        document.getElementById('outTotal5').textContent = fmtWan(total5) + '元';
+      }
+      [inUnits, inArpu, inRet].forEach((el) => el.addEventListener('input', updateLtv));
+      updateLtv();
+
+      // Slide 10: Interactive Smart Picker Demo
+      const wizState = { region: 'central', need: 'sparkling', space: 'family' };
+      function updateWizard() {
+        const waterMap = {
+          north: { badge: '水質偵測：北部軟水區', filterPrefix: 'GD PRO 銀離子活性碳生飲組' },
+          central: { badge: '水質偵測：中部中偏硬水', filterPrefix: 'GD IZERO 無桶 RO ＋ GD RESIN 抑垢軟水濾芯' },
+          south: { badge: '水質偵測：南部／東部硬水區', filterPrefix: 'GD IZERO 大流量無桶 RO ＋ 雙道抑垢軟水系統' }
+        };
+        let model = 'GD X-STAR 櫥下型冰溫熱氣泡水機';
+        let tagline = '四機一體隱形廚房旗艦・隨時暢飲綿密冰涼氣泡水與定溫熱飲';
+        let install = '建議櫥下預留散熱透氣空間與 20psi 以上水壓';
+
+        if (wizState.space === 'office') {
+          if (wizState.need === 'sparkling') {
+            model = 'GD Twinkle 立地式冰溫熱氣泡水機';
+            tagline = '6L 大容量儲水・每小時高達 25–50L 氣泡水產能，滿足商務接待';
+            install = '僅需標準進水源與 110V 插座，獨立美型落地免改裝廚櫃';
+          } else {
+            model = 'GD SOLO 全智慧美學立地飲水機';
+            tagline = '低調曜黑商務時尚・NSF 無毒管線＋ST-316 醫療級內膽與專利殺菌';
+            install = '獨立式商務機身，建議預留背部 10cm 散熱與進排水路徑';
+          }
+        } else {
+          if (wizState.need === 'dual') {
+            model = 'GD-600 櫥下觸控式雙溫飲水機';
+            tagline = '經典熱銷款・ST-316 可旋轉觸控龍頭＋60℃/85℃/100℃ 多段定溫，泡奶泡茶一鍵搞定';
+            install = '體積精巧免壓縮機，確認進水水壓 20psi 以上與 110V 電源即可';
+          } else if (wizState.need === 'triple') {
+            model = 'GD-800 櫥下觸控式冰溫熱三溫飲水機';
+            tagline = '解放檯面空間・冰水、溫水、熱水三溫一次滿足，台灣夏季家庭首選';
+            install = '內含冰水壓縮機，建議廚櫃門板預留透氣孔以確保長效散熱';
+          } else {
+            model = wizState.space === 'small' ? 'GD SODA 精巧型櫥下氣泡水系統' : 'GD X-STAR 櫥下型冰溫熱氣泡水機';
+            tagline = wizState.space === 'small'
+              ? '小宅與精緻中島首選・省空間即可享有居家冰涼氣泡水與純淨生飲'
+              : '四機一體隱形廚房旗艦・隨時暢飲綿密冰涼氣泡水與定溫熱飲';
+            install = '建議櫥下預留散熱透氣空間、鋼瓶更換空間與 20psi 以上水壓';
+          }
+        }
+
+        document.getElementById('wizWaterBadge').textContent = waterMap[wizState.region].badge;
+        document.getElementById('wizModel').textContent = model;
+        document.getElementById('wizTagline').textContent = tagline;
+        document.getElementById('wizFilter').textContent = waterMap[wizState.region].filterPrefix;
+        document.getElementById('wizInstall').textContent = install;
+      }
+
+      document.querySelectorAll('.wizard-pill-group').forEach((grp) => {
+        const key = grp.dataset.group;
+        grp.querySelectorAll('.wiz-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            grp.querySelectorAll('.wiz-btn').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            wizState[key] = btn.dataset.val;
+            updateWizard();
+          });
+        });
+      });
+      updateWizard();
+    })();
+  </script>
+</body>
+</html>
